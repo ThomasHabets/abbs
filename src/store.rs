@@ -114,6 +114,8 @@ impl MailStore {
     }
 
     pub async fn recent_logins(&self, limit: usize) -> Result<Vec<LoginRecord>> {
+        let limit =
+            i64::try_from(limit).context("recent-login limit exceeds SQLite integer range")?;
         let path = self.path.clone();
         tokio::task::spawn_blocking(move || {
             let connection = open_connection(&path)?;

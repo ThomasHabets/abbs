@@ -16,7 +16,7 @@ env_logger = "0.11.8"
 futures-util = "0.3.31"
 log = "0.4.28"
 mercury-hf = "0.1.0"
-rusqlite = "0.37.0"
+rusqlite = "0.43.0"
 zmodem2 = "0.7.2"
 tokio = { version = "1.48.0", features = [
     "fs",
